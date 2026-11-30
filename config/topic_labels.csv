@@ -1,21 +1,21 @@
 topic_id,label,family,coherent,labeled_by,note
-0,Models: training & deployment (generic),generic,partly,claude-draft,"Mix of LLM, diffusion and generic 'my model' titles; candidate for LLM family in robustness check"
-1,Neural network architectures (CNN/GNN),classic_dl_cv,yes,claude-draft,
-2,AI & generative AI tools/news,llm_genai,yes,claude-draft,"Broad 'AI' framing: tools, news, generative AI"
-3,Project ideas (students),learning_career,yes,claude-draft,
-4,Data science & data handling,data_applied,partly,claude-draft,Data science as a field + data preprocessing questions
-5,LLM applications (local LLMs/RAG/prompting),llm_genai,yes,claude-draft,
-6,Image/text classification & generation,classic_dl_cv,yes,claude-draft,
-7,Courses & learning resources,learning_career,yes,claude-draft,
-8,Getting started / beginner path,learning_career,partly,claude-draft,
-9,Time series & real-time,data_applied,partly,claude-draft,"Also catches unrelated titles containing 'time'"
-10,Computer vision & vision transformers,classic_dl_cv,partly,claude-draft,
-11,Datasets: finding & building,data_applied,yes,claude-draft,
-12,Open-source models & tools,llm_genai,yes,claude-draft,
-13,Object & anomaly detection,classic_dl_cv,yes,claude-draft,
-14,Frameworks: PyTorch/TensorFlow,compute_tooling,yes,claude-draft,
-15,Research papers & reading,research,yes,claude-draft,
-16,Python code & libraries,compute_tooling,partly,claude-draft,
-17,Advice & career,learning_career,partly,claude-draft,"Also hardware-purchase advice"
-18,Artificial intelligence (general discourse),generic,partly,claude-draft,
-19,"GPU, compute & fine-tuning",compute_tooling,yes,claude-draft,"Hardware before 2023; LLM fine-tuning after — interpret with care"
+0,"LLM Training, Local Deployment & Model Selection",llm_genai,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+1,Neural Network Fundamentals & Architectures,classic_dl_cv,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+2,"General AI Tools, Careers & Industry Discussions",generic,partly,reviewers-A-B_AI-assisted-proposal,"Broad AI tools, career, industry and general discussion titles outweigh explicit generative use; terms alone are insufficient. Retain generic and partly coherent."
+3,Project Ideas & Student Projects,learning_career,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+4,"Data Science Skills, Data Preparation & Augmentation",data_applied,partly,reviewers-A-B_AI-assisted-proposal,"Data work is a recognizable theme but examples combine career, preprocessing, LLM data and unrelated scientist references."
+5,"Local LLM Applications, RAG & Prompting",llm_genai,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+6,Image & Text Classification and Generation,classic_dl_cv,partly,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+7,"Free Online Courses, Books & Learning Resources",learning_career,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+8,Getting Started in ML: Beginner Guidance,learning_career,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+9,Time Series Forecasting & Real-Time Analysis,data_applied,partly,reviewers-A-B_AI-assisted-proposal,"Forecasting is central, with real-time vision and unrelated blog-series examples; partly coherent."
+10,Computer Vision & Vision-Language Models,classic_dl_cv,partly,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+11,"Datasets: Creating, Finding & Training on Custom Data",data_applied,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+12,Open-Source LLMs & AI Tools,llm_genai,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+13,Object & Anomaly Detection (YOLO),classic_dl_cv,partly,reviewers-A-B_AI-assisted-proposal,"Detection is a common thread but anomaly, toxicity, fake news and unrelated object references broaden the topic; partly coherent."
+14,"PyTorch & TensorFlow Implementation, Setup & Troubleshooting",compute_tooling,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+15,"Research Papers: Reading, Summaries & Discussion",research,yes,reviewers-A-B_AI-assisted-proposal,Family and coherence agreed; descriptive label based on Reviewer A.
+16,"Python Libraries, Tutorials & Beginner Coding",compute_tooling,partly,reviewers-A-B_AI-assisted-proposal,"Python tooling is central but examples span coding tutorials, LLMs, NLP, R and C++; partly coherent."
+17,"Seeking Advice: Careers, Learning & Hardware Setup",learning_career,partly,reviewers-A-B_AI-assisted-proposal,"Advice-seeking is a format rather than a single subject; study, career, hardware and model advice are mixed; partly coherent."
+18,General AI Discussion & Assorted AI Content,generic,no,reviewers-A-B_AI-assisted-proposal,Very broad AI phrase groups heterogeneous content with no specific stable subject; no coherent narrow theme.
+19,"GPU Hardware, Compute Infrastructure & Fine-Tuning",compute_tooling,partly,reviewers-A-B_AI-assisted-proposal,"Hardware and deployment are central but fine-tuning, cloud and unrelated GPU references form distinct subthemes; partly coherent."

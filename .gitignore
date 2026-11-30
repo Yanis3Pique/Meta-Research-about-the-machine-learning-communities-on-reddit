@@ -57,3 +57,21 @@ Thumbs.db
 
 # Intermediate Task F classification data
 results/f_domain_ai_proposals_work.csv
+# Dedicated NLP environment
+/.venv-nlp/
+
+# Private annotation and adjudication files
+/reviewer_A.csv
+/reviewer_B.csv
+/annotated_reviewer_*.csv
+/annotated_topics_reviewer_*.csv
+/topics_reviewer_*.csv
+/model_adjudication.csv
+/topics_adjudication_proposed.csv
+/topic_labels_proposed.csv
+/model_agreement_summary.csv
+
+# Local result archives
+/*_Results.zip
+/*_results.zip
+/NLP2_*.zip

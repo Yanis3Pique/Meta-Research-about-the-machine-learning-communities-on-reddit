@@ -1,0 +1,7 @@
+sample,field,n,agreement,kappa
+all,llm_genai,440,0.975,0.8865979381443299
+all,post_type,440,0.7818181818181819,0.7151969146332419
+annotator_audit,llm_genai,200,0.965,0.8568507157464212
+annotator_audit,post_type,200,0.775,0.7102848865282472
+classifier_holdout,llm_genai,240,0.9833333333333333,0.9165507649513213
+classifier_holdout,post_type,240,0.7875,0.7189824593626596

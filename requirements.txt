@@ -1,10 +1,13 @@
 numpy
 pandas
-scikit-learn
+scikit-learn==1.9.1
 zstandard
 scipy
 statsmodels
 matplotlib
 pyarrow
-spacy
-# after install: python -m spacy download en_core_web_sm
+spacy==3.8.18
+tldextract
+
+# After installation:
+# python -m spacy download en_core_web_sm

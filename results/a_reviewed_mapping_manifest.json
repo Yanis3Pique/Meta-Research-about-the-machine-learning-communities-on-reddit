@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "processed\\titles_for_embedding.parquet": "2a4b4283bf0eaadb5d6c7be80f6940dfc5c2795f47f8ace9de382d51139e356d",
+    "processed\\llm_sample.parquet": "d7586e146ad76805c9ad7af5982c6ad4ce7f7c37540c99d50a7ed47f0dfd0bac",
+    "processed\\llm_labels.jsonl": "0d33857e73c5e89a97fdeaea10b3fee2d811516fffaacb4800c661a0cbf8bf56",
+    "processed\\llm_pred.parquet": "427dbbf271e9fcf3eb06b6f67bd256c93d680d826cfcc441b3378ef969ee1bcc",
+    "processed\\hand_labels.csv": "a414b4f8d9651a3979de3af2dd2bc41d3fda69e67e1204a20ee1f1581ef6a861",
+    "processed\\doc_topics.parquet": "1eaa0d048ba1cb93a837c122a1490c8f801777a6e8654296b7ab00bea9ea2c1a",
+    "processed\\bertopic_doc_topics.parquet": "f980963b1d1bf9238e6ea57ab8c70e6ec21939a2121cc04c9c7534801b75ac03",
+    "config\\topic_labels.csv": "b37709344eec679576800010a40a41a7ab59f9ed6ed156d38f4300ab5e8e38eb",
+    "results\\a_bertopic_family_map.csv": "ea95e9e46a9d959a6e627480d1c43f3ad224991a2e48c5036ca975e5e899742a",
+    "results\\a_llm_classifier_cv.csv": "7230599f3dbb8ba314c7ab37bf6fd02ca64569e42b85269cfdcefd131ea59480"
+  },
+  "baseline_reproduced": true,
+  "classifier_refit": false
+}
