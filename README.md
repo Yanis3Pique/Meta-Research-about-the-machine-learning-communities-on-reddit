@@ -1,191 +1,109 @@
-# Meta-Research about Machine Learning Communities on Reddit
+# Meta-Research about the Machine Learning Communities on Reddit
 
-**NLP 2 — AI Master's project | Work in progress**
+**NLP 2 — AI Master's research project**
 
-This project examines how machine-learning discussions on Reddit changed between **2021 and 2024**, and whether different communities evolved similarly.
+We study how four machine-learning communities on Reddit evolved from 2021 to 2024, with December 2022 as the monthly intervention boundary following ChatGPT's release on 30 November 2022. Our analyses are observational, not causal.
 
-## Research questions
+## Data
 
-1. How did discussion topics and terminology change between **2021–2022** and **2023–2024**?
-2. How do these changes differ across communities?
-
-| Community | Period | Comparison |
-|---|---|---|
-| r/MachineLearning | 2021–2024 | 2021–2022 vs. 2023–2024 |
-| r/learnmachinelearning | 2021–2024 | 2021–2022 vs. 2023–2024 |
-| r/deeplearning | 2021–2024 | 2021–2022 vs. 2023–2024 |
-| r/LocalLLaMA | 2023–2024 | 2023 vs. 2024 |
-
-**Important:** LocalLLaMA has no 2021–2022 data in this dataset. Do not treat it as part of the same before/after comparison.
-
-## Current data and methods
-
-- **230,298** raw posts (2021–2024).
-- **230,159** posts after initial cleaning.
-- **224,300** posts after additional filtering.
-- The current NLP experiments use **titles only**, not full post bodies, to reduce bias from different rates of missing body text.
-
-Methods implemented:
-
-1. Streaming `.zst` JSONL archive inspection and cleaning.
-2. Auditing repeated content and removing documented placeholders, recurring megathreads, specific spam patterns, and conservatively defined duplicates.
-3. TF-IDF lexical analysis (unigrams and bigrams), comparing term prevalence in **percentage points (pp)**.
-4. A shared **15-topic NMF baseline** trained on a balanced sample of up to 3,000 posts per subreddit/year (**42,000** training posts in the current run), then applied to all posts.
-
-Topic quality and statistical significance have **not yet been fully evaluated**. BERTopic is planned, not implemented.
-
-## Repository structure
-
-```text
-.
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── inspect_data.py
-├── clean_data.py
-├── audit_data.py
-├── inspect_duplicates.py
-├── build_corpus.py
-├── inspect_lexical_noise.py
-├── lexical_analysis.py
-├── nmf_analysis.py
-├── results/                # Aggregate CSV results (tracked by Git)
-├── reddit/subreddits24/    # Raw .zst archives (not tracked)
-└── processed/              # Intermediate CSV datasets (not tracked)
-```
-
-## Setup — Windows PowerShell
-
-### 1. Clone and install
-
-Install Python 3 and Git, then run:
-
-```powershell
-git clone https://github.com/Yanis3Pique/Meta-Research-about-the-machine-learning-communities-on-reddit.git
-cd Meta-Research-about-the-machine-learning-communities-on-reddit
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Dependencies: `numpy`, `pandas`, `scikit-learn`, `zstandard`. Commands use the virtual environment directly; no PowerShell activation is required.
-
-### 2. Add the raw data
-
-The dataset is **not included** in this repository. Obtain the same Reddit archive snapshot from the project team/original source and place the files at these exact paths:
-
-```text
-reddit/
-└── subreddits24/
-    ├── MachineLearning_submissions.zst
-    ├── learnmachinelearning_submissions.zst
-    ├── deeplearning_submissions.zst
-    └── LocalLLaMA_submissions.zst
-```
-
-These files contain compressed JSONL Reddit submissions. The same archive snapshot is required to reproduce the published counts.
-
-### 3. Inspect and preprocess
-
-Run from the repository root **in this order**:
-
-```powershell
-# Optional: inspect archive counts and years
-.\.venv\Scripts\python.exe inspect_data.py
-
-# Required: creates processed/cleaned_posts.csv
-.\.venv\Scripts\python.exe clean_data.py
-
-# Optional: inspect data quality and duplicates
-.\.venv\Scripts\python.exe audit_data.py
-.\.venv\Scripts\python.exe inspect_duplicates.py
-
-# Required: creates processed/modeling_corpus.csv
-.\.venv\Scripts\python.exe build_corpus.py
-
-# Optional: inspect specific lexical noise
-.\.venv\Scripts\python.exe inspect_lexical_noise.py
-
-# Data-validity checks (removal, score capture, title tags)
-.\.venv\Scripts\python.exe 00_data_checks.py
-```
-
-`clean_data.py` also extracts `title_tag`, `is_removed`, `removed_by_category`, `retrieved_on`, `updated_on`, `subreddit_subscribers`, `domain`, `upvote_ratio`, `stickied`, `over_18` and a salted `author_hash` (no usernames are stored). Set the environment variable `REDDIT_AUTHOR_SALT` to keep author hashes stable across runs; never commit it. See `docs/research_design.md` §1.6 for what the data checks found.
-
-`build_corpus.py` requires the `url` column from the current `clean_data.py`. If missing, rerun `clean_data.py`.
-
-### 4. Run the NLP experiments
-
-After `processed/modeling_corpus.csv` exists:
-
-```powershell
-.\.venv\Scripts\python.exe lexical_analysis.py
-.\.venv\Scripts\python.exe nmf_analysis.py
-```
-
-NMF can take several minutes. If you already have the processed corpus, you can skip raw-data preparation and run these two scripts directly.
-
-## Outputs
-
-| Script | Output file | Meaning |
-|---|---|---|
-| `clean_data.py` | `processed/cleaned_posts.csv` | Initially cleaned posts |
-| `clean_data.py` | `processed/cleaning_report.csv` | Cleaning counts |
-| `audit_data.py` | `processed/audit_report.csv` | Quality diagnostics |
-| `build_corpus.py` | `processed/modeling_corpus.csv` | Final modeling corpus |
-| `build_corpus.py` | `processed/corpus_filter_report.csv` | Exclusion reasons |
-| `00_data_checks.py` | `results/data_checks_monthly.csv`, `results/data_checks_yearly.csv` | Removal, score-capture and tag diagnostics per subreddit-month/year |
-| `lexical_analysis.py` | `results/tfidf_top_terms.csv` | Highest mean TF-IDF terms |
-| `lexical_analysis.py` | `results/term_shifts.csv` | Changes in term prevalence (pp) |
-| `nmf_analysis.py` | `results/nmf_topics.csv` | Top words per topic |
-| `nmf_analysis.py` | `results/nmf_topic_shares.csv` | Topic shares by community/period |
-| `nmf_analysis.py` | `results/nmf_topic_shifts.csv` | Changes in topic shares (pp) |
-| `10_topics_select.py` | `results/a_model_selection*.csv` | NMF grid over k: NPMI, diversity, stability |
-| `11_topics_fit.py K` | `results/a_topics.csv`, `processed/doc_topics.parquet` | Final NMF (k=20), labelling sheet in `processed/` |
-| `13_topics_time.py` | `results/a_*.csv`, `results/figures/fig_a_*.png` | Monthly topic-family prevalence, ITS + placebos, r/ML tags, emerging terms |
-| `40_convergence.py` | `results/d_*.csv`, `results/figures/fig_d_*.png` | Divergence between subreddits, classifier distinctiveness, distance to r/LocalLLaMA |
-
-The five aggregate CSVs under `results/` are tracked by Git. The raw archives and individual post datasets are ignored. Re-running scripts overwrites their corresponding output CSVs.
-
-## Preliminary findings
-
-The proportion of titles containing `llm` increased from 2021–2022 to 2023–2024:
-
-| Community | Change |
+| Stage | Posts |
 |---|---:|
-| r/MachineLearning | +3.56 pp |
-| r/learnmachinelearning | +2.12 pp |
-| r/deeplearning | +2.34 pp |
+| Raw submissions | 230,298 |
+| Initially cleaned | 230,159 |
+| Final modeling corpus | 224,300 |
 
-The NMF baseline also finds an AI/generative-AI-associated component with increasing share across the three historical communities.
+MachineLearning, learnmachinelearning and deeplearning cover 2021–2024. LocalLLaMA covers 2023–2024 only and serves as a post-period reference, not a fourth before/after community. Monthly analyses use December 2022 as the breakpoint; quarterly analyses use calendar quarters. Titles are the primary text representation. Eligible post bodies are used in a paired sensitivity analysis.
 
-**These are exploratory associations, not proof of causation.** Some NMF components overlap or mix concepts and require manual validation.
+Raw archives, processed data, per-post predictions, example titles, annotation sheets and fitted model files are private local inputs and are not distributed in Git. Obtain the same archive snapshot and frozen processed artifacts from the project team under appropriate access conditions.
 
-## Limitations and next steps
+## Research tasks and conclusions
 
-- Title-only analysis; title + body can be tested for robustness.
-- NMF currently uses 15 topics; alternative counts and interpretability require evaluation.
-- Some off-topic content may remain after conservative filtering.
-- Data end in December 2024.
-- BERTopic and formal statistical tests are not yet implemented.
+| Task | Methods | Main findings |
+|---|---|---|
+| A — Topic evolution | TF-IDF, 20-topic NMF, BERTopic, frozen embedding classifier, interrupted time series (ITS), placebo tests | Immediate LLM/GenAI increases are robust for the classifier; topic mapping and visibility affect long-run estimates. |
+| B — Engagement | Within-month ranks, adjusted regressions, capture-age sensitivity, within-regime comparisons | H6 is inconclusive because engagement capture ages change sharply. |
+| D — Community convergence | Balanced quarterly samples, excess JSD/cosine distance, subreddit prediction, distinctive vocabulary | No robust general convergence; movement toward the fixed 2023 LocalLLaMA profile is supported with qualifications. |
+| F — Link sources | Reviewed domain taxonomy, category/domain presence, coverage checks, complete-case and missingness bounds | Named-domain changes survive complete-case filtering but do not establish an intervention-specific effect. |
 
-Next: inspect representative posts, evaluate NMF topic quality/stability, test other topic counts, and compare against BERTopic.
+The binary classifier uses logistic regression on Qwen3-Embedding-4B title embeddings, trained on 1,992 Qwen-labeled titles. It reaches positive-class F1 = 0.8571 on a separate 240-title supervised holdout against an adjudicated reference. The reference evaluation uses 440 titles overall (200 annotator-audit and 240 holdout); 27 holdout titles are positive. Report the actual annotation provenance and AI-assisted adjudication accurately; the original evaluation scripts and outputs use model-reference terminology. Do not equate reference agreement with independently verified human ground truth.
 
-## Collaboration workflow
+The reviewed NMF family mapping is in `config/topic_labels.csv`; the original mapping is preserved in `config/topic_labels_original.csv`. NMF and BERTopic describe topic structure; the binary classifier is the primary individual-post LLM/GenAI measure. The holdout was not used for threshold tuning or refitting after review.
 
-Before working:
-
-```powershell
-git pull
-git switch -c feature/describe-your-change
-```
-
-After editing and testing:
+## Setup (Windows PowerShell, cached CPU analysis)
 
 ```powershell
-git status
-git add .
-git commit -m "Describe your change"
-git push -u origin feature/describe-your-change
+python -m venv .venv-nlp
+$py = ".\.venv-nlp\Scripts\python.exe"
+& $py -m pip install -r requirements-lock.txt
+& $py -m pip check
+& $py -c "import sklearn, spacy; print(sklearn.__version__); spacy.load('en_core_web_sm')"
+& $py -m unittest discover -s . -p "test_*.py" -v
 ```
 
-Open a pull request to merge into `main`. **Never commit** raw archives, processed post-level data, secrets, or unreviewed post-level examples.
+`requirements-lock.txt` records the tested Windows CPU environment including scikit-learn 1.9.1, spaCy 3.8.18 and the spaCy English model. If the lock cannot be installed on a different platform, use `requirements.txt` and install the English model with `python -m spacy download en_core_web_sm`; document all version differences. Load only trusted serialized model files. GPU training and embedding environments were separate and their exact historical package/model revisions have not been independently recovered.
+
+## Data preparation (raw archives)
+
+Place the original submission archives under `reddit/subreddits24/`:
+
+- `MachineLearning_submissions.zst`
+- `learnmachinelearning_submissions.zst`
+- `deeplearning_submissions.zst`
+- `LocalLLaMA_submissions.zst`
+
+In a separate working copy, run `clean_data.py`, `build_corpus.py` and `00_data_checks.py` in order. The optional inspection scripts diagnose data quality. The same archive snapshot is needed to reproduce counts; use the original `REDDIT_AUTHOR_SALT` if stable author hashes are required, and never publish the salt.
+
+Do not rerun raw-data preparation or retraining in the validated working copy: doing so may change the frozen inputs and invalidate reference fingerprints.
+
+## Reproducing final analyses from frozen artifacts
+
+The final CPU analysis consumes existing `processed/modeling_corpus.csv`, `titles_lemma.parquet`, `titles_for_embedding.parquet`, `doc_topics.parquet`, `bertopic_doc_topics.parquet`, `nmf_model.pkl`, `llm_sample.parquet`, `llm_labels.jsonl`, `llm_pred.parquet`, `hand_labels.csv`, `link_features.parquet`, both Qwen embedding arrays and the private `processed/human_validation/` review files and original backup. Keep the final reviewed taxonomy and both topic mappings. The original annotation/validation baseline must be retained byte-for-byte, including the original BERTopic mapping and result tables in `baseline_before_topic_review`.
+
+Use the isolated cached-data verification script:
+
+```powershell
+& $py 67_verify_reproduction.py
+```
+
+It checks prerequisites, copies the scripts, config and needed cached inputs into a new local directory under `processed/reproduction_check/`, reruns the final analyses, and compares regenerated CSVs with the currently published aggregate results using numeric tolerances. The large embedding arrays are hard-linked on the same volume and read only; do not edit them. No original results are replaced. Logs and aggregate comparison results remain in the verification directory. A failed comparison requires investigation, not automatic replacement of published values.
+
+The verification is a cached-artifact replay, **not** a fresh raw-data-to-model reproduction. The latter requires the original training environment, archive snapshot, embedding/model revisions, reference data and manual decisions.
+
+### Script order and authoritative outputs
+
+| Stage | Script(s) | Main outputs |
+|---|---|---|
+| Topic prevalence and mapping | `13_topics_time.py`, `14_topics_compare.py` | `a_prevalence_monthly.csv`, `a_bertopic_family_map.csv`, `a_its_by_model.csv` |
+| Mapping and reference refresh | `64_refresh_topic_results.py` | `a_reviewed_*.csv`, `a_its_three_measures.csv` |
+| Topic sensitivity | `65_topic_robustness.py` | `a_robustness_*.csv` |
+| Engagement | `30_engagement.py`, `31_engagement_capture.py`, `32_engagement_within_period.py`, `33_engagement_figures.py` | `b_*.csv`, engagement closeout figure |
+| Convergence | `42_convergence_robustness.py` | `d_robustness_*.csv` |
+| Link coverage | `22_link_sensitivity.py` | `f_sensitivity_*.csv` |
+| Final integration | `66_finalize_outputs.py` | `processed/integration_review/f_h4_*.csv` and refreshed figures |
+
+`66_finalize_outputs.py` is the current H4 entry point; it verifies saved link features against the final extractor in `20_links.py`. It reuses aggregation functions from `21_links_h4.py`, but **do not run `21_links_h4.py` directly**, because its historical loader expects obsolete link-event artifacts. The integration results are promoted to `results/` only after review. H4 uses external-link posts (57,296); the general Task F link-bearing denominator (73,111) includes eligible Reddit links as well.
+
+Earlier `nmf_analysis.py`, `40_convergence.py`, `41_convergence_embeddings.py` and historical aggregate outputs are retained as development baselines, not the primary final analysis. Earlier Task F manifests may describe older taxonomies; use final coverage/sensitivity and integration reports for the final counts.
+
+### Model creation (historical, separate environment)
+
+`10_topics_select.py` evaluates the NMF grid; `11_topics_fit.py 20` fits the selected model (use the original recorded seed for exact reproduction). `50_embed.py export` creates title exports; `50_embed.py embed Qwen/Qwen3-Embedding-0.6B` and `50_embed.py embed Qwen/Qwen3-Embedding-4B` generate embeddings using PyTorch and sentence-transformers. `12_topics_bertopic.py` consumes embeddings with BERTopic, UMAP and HDBSCAN. `60_llm_annotate.py` uses a local llama.cpp server; `61_llm_classifier.py` fits the classifier. These are historical generation steps; do not run them over the frozen analysis inputs. Model creation may require a GPU and separately compatible versions of torch, sentence-transformers, bertopic, umap-learn and hdbscan. No claim is made that the CPU lock reproduces the original GPU training environment.
+
+## Final hypothesis status
+
+- H1: supported by primary classifier, partial agreement from topic models.
+- H2: mixed, specification-dependent.
+- H3: supported with qualifications (relative topic shares).
+- H4: mixed; research and implementation coexist.
+- H5: descriptively supported; not an established intervention effect.
+- H6: inconclusive due to capture-age comparability.
+- H7: general convergence not supported; pairwise descriptive evidence.
+- H8: supported with qualifications, strongest for deeplearning.
+
+See `docs/research_design.md` for the design and `docs/task_a_final_report.md`, `docs/task_b_final_report.md`, `docs/task_d_final_report.md`, `docs/task_f_final_report.md` and `docs/task_f_sensitivity_report.md` for results and limitations. The closeout reports and final aggregate sensitivity outputs supersede preliminary findings in the earlier design notes.
+
+## Limitations and responsible interpretation
+
+Reddit archive coverage and removal metadata change over time. Recorded retrieval/update ages are proxies, not verified engagement observation times. Titles omit context, topic models mix concepts, and reference annotations are imperfect. Link coverage is 95.12% at the fully mapped post level; worst-case category bounds are often inconclusive. The convergence checks identify potential shared titles, not verified Reddit cross-post metadata. ITS and placebo checks cannot isolate ChatGPT causally. GPU training provenance and raw archive reproducibility require separate verification.
+
+Commit only explicitly reviewed source code, aggregate CSVs, figures, configurations and documentation. Never use blanket staging to publish individual posts, annotation sheets, private artifacts, credentials or local environments.

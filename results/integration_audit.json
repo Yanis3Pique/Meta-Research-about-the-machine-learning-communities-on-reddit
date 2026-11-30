@@ -1,0 +1,11 @@
+{
+  "corpus_posts": 224300,
+  "link_bearing_posts": 73111,
+  "external_link_posts": 57296,
+  "fully_mapped_posts": 69545,
+  "external_denominator": "at least one eligible non-Reddit link, including unclassified external sources",
+  "complete_case": "all eligible links in a post mapped, as in Task F",
+  "verified_saved_features": true,
+  "models_refit": false,
+  "canonical_outputs_overwritten": false
+}
