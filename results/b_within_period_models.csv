@@ -1,0 +1,82 @@
+subreddit,scope,regime,outcome,n,n_non_llm,n_llm,months,status,estimate_pp,se_pp,ci_low_pp,ci_high_pp,p_value_unadjusted
+MachineLearning,all_visible,pre,comments_pct,10793,8830,1963,23,exploratory pre-period association,-1.4766606425222586,1.064049371772799,-3.6833639775620637,0.7300426925175465,0.17910227693470604
+MachineLearning,all_visible,pre,score_pct,10793,8830,1963,23,exploratory pre-period association,2.7409569562373317,0.994866274197961,0.6777305840121595,4.8041833284625035,0.011552621699557132
+MachineLearning,all_visible,pre,no_reply,10793,8830,1963,23,exploratory pre-period association,-1.5296266950433492,0.9653135038225255,-3.531564372704954,0.4723109826182556,0.12732985159956967
+learnmachinelearning,all_visible,pre,comments_pct,17665,16326,1339,23,exploratory pre-period association,-3.5087895379678784,0.6908053813884272,-4.941432213592506,-2.076146862343251,4.3491357611980475e-05
+learnmachinelearning,all_visible,pre,score_pct,17665,16326,1339,23,exploratory pre-period association,1.3511443198192818,0.8209817930991989,-0.3514677101287014,3.053756349767265,0.11402494573319215
+learnmachinelearning,all_visible,pre,no_reply,17665,16326,1339,23,exploratory pre-period association,2.86830728063936,1.445610347614741,-0.12970508596222735,5.866319647240948,0.059852671827813675
+deeplearning,all_visible,pre,comments_pct,6300,5280,1020,23,exploratory pre-period association,-0.36781693551165573,1.130668886764897,-2.712680688490401,1.9770468174670899,0.7480206826423447
+deeplearning,all_visible,pre,score_pct,6300,5280,1020,23,exploratory pre-period association,6.773453629248867,1.2602969784448446,4.159757668091284,9.387149590406448,2.137964923306815e-05
+deeplearning,all_visible,pre,no_reply,6300,5280,1020,23,exploratory pre-period association,-1.1193316907655957,2.0364851055501396,-5.342743304353716,3.1040799228225238,0.5881038003611834
+MachineLearning,all_visible,early_post,comments_pct,2868,1653,1215,6,exploratory point estimate only,10.987785825868146,,,,
+MachineLearning,all_visible,early_post,score_pct,2868,1653,1215,6,exploratory point estimate only,10.343363766897228,,,,
+MachineLearning,all_visible,early_post,no_reply,2868,1653,1215,6,exploratory point estimate only,-7.828397998904742,,,,
+learnmachinelearning,all_visible,early_post,comments_pct,4572,3750,822,6,exploratory point estimate only,-0.31767404493882273,,,,
+learnmachinelearning,all_visible,early_post,score_pct,4572,3750,822,6,exploratory point estimate only,-0.16805229535805008,,,,
+learnmachinelearning,all_visible,early_post,no_reply,4572,3750,822,6,exploratory point estimate only,-0.19960977687582182,,,,
+deeplearning,all_visible,early_post,comments_pct,1584,1149,435,6,exploratory point estimate only,2.530738307804733,,,,
+deeplearning,all_visible,early_post,score_pct,1584,1149,435,6,exploratory point estimate only,3.8333134939691185,,,,
+deeplearning,all_visible,early_post,no_reply,1584,1149,435,6,exploratory point estimate only,-6.693708070848478,,,,
+MachineLearning,all_visible,late_post,comments_pct,10845,7605,3240,14,exploratory point estimate only,-1.238317395442475,,,,
+MachineLearning,all_visible,late_post,score_pct,10845,7605,3240,14,exploratory point estimate only,1.6555588692944379,,,,
+MachineLearning,all_visible,late_post,no_reply,10845,7605,3240,14,exploratory point estimate only,1.5818653887984007,,,,
+learnmachinelearning,all_visible,late_post,comments_pct,16330,13607,2723,14,exploratory point estimate only,-7.407528650719552,,,,
+learnmachinelearning,all_visible,late_post,score_pct,16330,13607,2723,14,exploratory point estimate only,-2.195772768835818,,,,
+learnmachinelearning,all_visible,late_post,no_reply,16330,13607,2723,14,exploratory point estimate only,11.091511740275859,,,,
+deeplearning,all_visible,late_post,comments_pct,4603,3564,1039,14,exploratory point estimate only,-5.034784519022599,,,,
+deeplearning,all_visible,late_post,score_pct,4603,3564,1039,14,exploratory point estimate only,-1.2130569400005524,,,,
+deeplearning,all_visible,late_post,no_reply,4603,3564,1039,14,exploratory point estimate only,5.895570947734871,,,,
+MachineLearning,at_least_24h,pre,comments_pct,10773,8813,1960,23,exploratory pre-period association,-1.5107085858636533,1.0702357745607844,-3.7302417350326675,0.7088245633053609,0.17206515326082475
+MachineLearning,at_least_24h,pre,score_pct,10773,8813,1960,23,exploratory pre-period association,2.693908602797382,1.0091614383440826,0.6010358746483014,4.786781330946463,0.014004752778853151
+MachineLearning,at_least_24h,pre,no_reply,10773,8813,1960,23,exploratory pre-period association,-1.5344323751200402,0.9658212417232038,-3.5374230367394155,0.4685582864993355,0.1263897436189657
+learnmachinelearning,at_least_24h,pre,comments_pct,17629,16294,1335,23,exploratory pre-period association,-3.5045400012378938,0.694423419361745,-4.944686028374039,-2.0643939741017485,4.7055483340736415e-05
+learnmachinelearning,at_least_24h,pre,score_pct,17629,16294,1335,23,exploratory pre-period association,1.349310872791642,0.8215364934809066,-0.3544515353387208,3.053073280922005,0.11472055624873297
+learnmachinelearning,at_least_24h,pre,no_reply,17629,16294,1335,23,exploratory pre-period association,2.849311900155139,1.4527180072825001,-0.16344085040724093,5.862064650717519,0.06261420757001904
+deeplearning,at_least_24h,pre,comments_pct,6280,5266,1014,23,exploratory pre-period association,-0.29249087483904695,1.1501570227650215,-2.6777705482121017,2.092788798534008,0.8016216760293775
+deeplearning,at_least_24h,pre,score_pct,6280,5266,1014,23,exploratory pre-period association,6.678780990178838,1.2522592301344833,4.081754298768705,9.27580768158897,2.3591899415895787e-05
+deeplearning,at_least_24h,pre,no_reply,6280,5266,1014,23,exploratory pre-period association,-1.2772728502145656,2.0668305586797957,-5.563617081781624,3.0090713813524927,0.5429295645420564
+MachineLearning,at_least_24h,early_post,comments_pct,2173,1279,894,6,exploratory point estimate only,11.041422788988198,,,,
+MachineLearning,at_least_24h,early_post,score_pct,2173,1279,894,6,exploratory point estimate only,10.85709348516598,,,,
+MachineLearning,at_least_24h,early_post,no_reply,2173,1279,894,6,exploratory point estimate only,-8.032366329497606,,,,
+learnmachinelearning,at_least_24h,early_post,comments_pct,4572,3750,822,6,exploratory point estimate only,-0.31767404493882273,,,,
+learnmachinelearning,at_least_24h,early_post,score_pct,4572,3750,822,6,exploratory point estimate only,-0.16805229535805008,,,,
+learnmachinelearning,at_least_24h,early_post,no_reply,4572,3750,822,6,exploratory point estimate only,-0.19960977687582182,,,,
+deeplearning,at_least_24h,early_post,comments_pct,1584,1149,435,6,exploratory point estimate only,2.530738307804733,,,,
+deeplearning,at_least_24h,early_post,score_pct,1584,1149,435,6,exploratory point estimate only,3.8333134939691185,,,,
+deeplearning,at_least_24h,early_post,no_reply,1584,1149,435,6,exploratory point estimate only,-6.693708070848478,,,,
+MachineLearning,at_least_24h,late_post,comments_pct,514,353,161,14,insufficient support,,,,,
+MachineLearning,at_least_24h,late_post,score_pct,514,353,161,14,insufficient support,,,,,
+MachineLearning,at_least_24h,late_post,no_reply,514,353,161,14,insufficient support,,,,,
+learnmachinelearning,at_least_24h,late_post,comments_pct,835,703,132,14,insufficient support,,,,,
+learnmachinelearning,at_least_24h,late_post,score_pct,835,703,132,14,insufficient support,,,,,
+learnmachinelearning,at_least_24h,late_post,no_reply,835,703,132,14,insufficient support,,,,,
+deeplearning,at_least_24h,late_post,comments_pct,241,191,50,14,insufficient support,,,,,
+deeplearning,at_least_24h,late_post,score_pct,241,191,50,14,insufficient support,,,,,
+deeplearning,at_least_24h,late_post,no_reply,241,191,50,14,insufficient support,,,,,
+MachineLearning,7_to_90_days,pre,comments_pct,5417,4365,1052,13,exploratory pre-period association,0.5078691204683669,1.5549806805475546,-2.880142736193323,3.895880977130057,0.7495905462285635
+MachineLearning,7_to_90_days,pre,score_pct,5417,4365,1052,13,exploratory pre-period association,4.577914582075055,1.2110385269787127,1.9392883022725336,7.216540861877576,0.0026228330960795013
+MachineLearning,7_to_90_days,pre,no_reply,5417,4365,1052,13,exploratory pre-period association,-3.409916721715267,1.2094020639909921,-6.044977454964867,-0.7748559884656673,0.015474106619997686
+learnmachinelearning,7_to_90_days,pre,comments_pct,9331,8563,768,13,exploratory pre-period association,-3.943870117186786,0.6999380976415874,-5.46890422430115,-2.4188360100724218,0.00010992994192795496
+learnmachinelearning,7_to_90_days,pre,score_pct,9331,8563,768,13,exploratory pre-period association,2.4567308122108407,0.9374071427999163,0.41429610285668333,4.499165521564998,0.022353040584908515
+learnmachinelearning,7_to_90_days,pre,no_reply,9331,8563,768,13,exploratory pre-period association,3.4291118231973545,1.836042106754076,-0.5712802748076728,7.429503921202382,0.08641517949148475
+deeplearning,7_to_90_days,pre,comments_pct,3236,2732,504,13,exploratory pre-period association,0.32369534234995057,1.4024205767074331,-2.7319166027695183,3.379307287469419,0.821349225302551
+deeplearning,7_to_90_days,pre,score_pct,3236,2732,504,13,exploratory pre-period association,7.072628476774412,1.8576661538033012,3.025121627629204,11.12013532591962,0.00249660530788318
+deeplearning,7_to_90_days,pre,no_reply,3236,2732,504,13,exploratory pre-period association,-0.3620442526860578,2.5983306247659272,-6.023320353643325,5.2992318482712095,0.8914948485735684
+MachineLearning,7_to_90_days,early_post,comments_pct,2120,1248,872,5,exploratory point estimate only,10.301899510106283,,,,
+MachineLearning,7_to_90_days,early_post,score_pct,2120,1248,872,5,exploratory point estimate only,10.598885663546993,,,,
+MachineLearning,7_to_90_days,early_post,no_reply,2120,1248,872,5,exploratory point estimate only,-7.4748965423270946,,,,
+learnmachinelearning,7_to_90_days,early_post,comments_pct,4567,3747,820,6,exploratory point estimate only,-0.3695376315457998,,,,
+learnmachinelearning,7_to_90_days,early_post,score_pct,4567,3747,820,6,exploratory point estimate only,-0.15715554224793965,,,,
+learnmachinelearning,7_to_90_days,early_post,no_reply,4567,3747,820,6,exploratory point estimate only,-0.10784095901055683,,,,
+deeplearning,7_to_90_days,early_post,comments_pct,1582,1148,434,6,exploratory point estimate only,2.4892461605624328,,,,
+deeplearning,7_to_90_days,early_post,score_pct,1582,1148,434,6,exploratory point estimate only,3.881493950954823,,,,
+deeplearning,7_to_90_days,early_post,no_reply,1582,1148,434,6,exploratory point estimate only,-6.525565120312317,,,,
+MachineLearning,7_to_90_days,late_post,comments_pct,0,0,0,0,insufficient support,,,,,
+MachineLearning,7_to_90_days,late_post,score_pct,0,0,0,0,insufficient support,,,,,
+MachineLearning,7_to_90_days,late_post,no_reply,0,0,0,0,insufficient support,,,,,
+learnmachinelearning,7_to_90_days,late_post,comments_pct,0,0,0,0,insufficient support,,,,,
+learnmachinelearning,7_to_90_days,late_post,score_pct,0,0,0,0,insufficient support,,,,,
+learnmachinelearning,7_to_90_days,late_post,no_reply,0,0,0,0,insufficient support,,,,,
+deeplearning,7_to_90_days,late_post,comments_pct,0,0,0,0,insufficient support,,,,,
+deeplearning,7_to_90_days,late_post,score_pct,0,0,0,0,insufficient support,,,,,
+deeplearning,7_to_90_days,late_post,no_reply,0,0,0,0,insufficient support,,,,,
