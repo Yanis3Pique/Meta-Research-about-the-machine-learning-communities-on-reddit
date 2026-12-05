@@ -107,3 +107,10 @@ See `docs/research_design.md` for the design and `docs/task_a_final_report.md`, 
 Reddit archive coverage and removal metadata change over time. Recorded retrieval/update ages are proxies, not verified engagement observation times. Titles omit context, topic models mix concepts, and reference annotations are imperfect. Link coverage is 95.12% at the fully mapped post level; worst-case category bounds are often inconclusive. The convergence checks identify potential shared titles, not verified Reddit cross-post metadata. ITS and placebo checks cannot isolate ChatGPT causally. GPU training provenance and raw archive reproducibility require separate verification.
 
 Commit only explicitly reviewed source code, aggregate CSVs, figures, configurations and documentation. Never use blanket staging to publish individual posts, annotation sheets, private artifacts, credentials or local environments.
+
+## Teacher-feedback extension
+
+See [Final experimental report](docs/teacher_feedback_report.md)
+for comparison communities, manual human validation,
+user migration, contributor composition, robustness
+analyses and reproducibility verification.

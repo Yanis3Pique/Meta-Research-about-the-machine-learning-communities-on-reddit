@@ -1,0 +1,8 @@
+subreddit,post,posts,known_author_posts,coverage
+LocalLLaMA,True,47475,46912,0.9881411269088994
+MachineLearning,False,44056,34700,0.7876339204648629
+MachineLearning,True,65267,61385,0.9405212435074387
+deeplearning,False,8149,7345,0.901337587434041
+deeplearning,True,9173,8870,0.9669682764635343
+learnmachinelearning,False,21986,18918,0.8604566542345129
+learnmachinelearning,True,28194,27276,0.9674398808257076

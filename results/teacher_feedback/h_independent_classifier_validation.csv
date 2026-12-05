@@ -1,0 +1,17 @@
+scope,comparison,n,agreement,kappa,reference_positive,prediction_positive,precision,recall,f1,tn,fp,fn,tp
+ALL,Human A vs B,120,0.9916666666666667,0.8846153846153846,5,4,1.0,0.8,0.8888888888888888,115,0,1,4
+ALL,Classifier vs Human A,120,0.8833333333333333,0.3754646840148699,5,19,0.2631578947368421,1.0,0.4166666666666667,101,14,0,5
+ALL,Classifier vs Human B,120,0.875,0.3098159509202454,4,19,0.21052631578947367,1.0,0.34782608695652173,101,15,0,4
+ALL,Classifier vs consensus,120,0.875,0.3098159509202454,4,19,0.21052631578947367,1.0,0.34782608695652173,101,15,0,4
+MachineLearning,Human A vs B,40,1.0,1.0,3,3,1.0,1.0,1.0,37,0,0,3
+MachineLearning,Classifier vs Human A,40,0.875,0.4897959183673469,3,8,0.375,1.0,0.5454545454545454,32,5,0,3
+MachineLearning,Classifier vs Human B,40,0.875,0.4897959183673469,3,8,0.375,1.0,0.5454545454545454,32,5,0,3
+MachineLearning,Classifier vs consensus,40,0.875,0.4897959183673469,3,8,0.375,1.0,0.5454545454545454,32,5,0,3
+deeplearning,Human A vs B,40,0.975,0.6551724137931034,2,1,1.0,0.5,0.6666666666666666,38,0,1,1
+deeplearning,Classifier vs Human A,40,0.85,0.34782608695652173,2,8,0.25,1.0,0.4,32,6,0,2
+deeplearning,Classifier vs Human B,40,0.825,0.18604651162790697,1,8,0.125,1.0,0.2222222222222222,32,7,0,1
+deeplearning,Classifier vs consensus,40,0.825,0.18604651162790697,1,8,0.125,1.0,0.2222222222222222,32,7,0,1
+learnmachinelearning,Human A vs B,40,1.0,,0,0,0.0,0.0,0.0,40,0,0,0
+learnmachinelearning,Classifier vs Human A,40,0.925,0.0,0,3,0.0,0.0,0.0,37,3,0,0
+learnmachinelearning,Classifier vs Human B,40,0.925,0.0,0,3,0.0,0.0,0.0,37,3,0,0
+learnmachinelearning,Classifier vs consensus,40,0.925,0.0,0,3,0.0,0.0,0.0,37,3,0,0

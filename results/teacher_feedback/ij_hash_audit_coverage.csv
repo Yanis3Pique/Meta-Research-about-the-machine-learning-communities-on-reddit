@@ -1,0 +1,5 @@
+subreddit,known_corpus_posts,matched_raw_posts,usable_pairs,invalid_raw_author
+MachineLearning,96085,96085,96085,0
+learnmachinelearning,46194,46194,46194,0
+deeplearning,16215,16215,16215,0
+LocalLLaMA,46912,46912,46912,0
